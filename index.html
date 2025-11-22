@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Night My Love 💖</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #0b0c1d, #121328, #1a1c3c);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Moon */
+  .moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #fff, #fbe8ff, #d6b4ff);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(255, 200, 255, 0.6);
+    animation: glow 5s infinite ease-in-out alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px rgba(255, 200, 255, 0.3); }
+    to { box-shadow: 0 0 60px rgba(255, 200, 255, 0.8); }
+  }
+
+  /* Clouds */
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.09);
+    border-radius: 100px;
+    filter: blur(14px);
+    animation: drift 60s linear infinite;
+  }
+
+  @keyframes drift {
+    from { transform: translateX(-20%); }
+    to { transform: translateX(120%); }
+  }
+
+  /* Shooting star */
+  .shooting {
+    position: absolute;
+    width: 3px;
+    height: 80px;
+    background: linear-gradient(to bottom, white, transparent);
+    top: -20%;
+    right: 20%;
+    transform: rotate(45deg);
+    animation: shoot 3s infinite ease-in-out;
+  }
+
+  @keyframes shoot {
+    0% { top: -20%; right: 80%; opacity: 1; }
+    100% { top: 120%; right: -40%; opacity: 0; }
+  }
+
+  /* Typewriter */
+  .typewriter {
+    width: 0ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #ffccf9;
+    animation: typing 4s steps(40) forwards, blink 0.7s infinite;
+  }
+
+  @keyframes typing {
+    from { width: 0ch; }
+    to { width: 35ch; }
+  }
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  /* Falling hearts */
+  @keyframes fall {
+    0% { transform: translateY(-20px); opacity: 1; }
+    100% { transform: translateY(120vh); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Moon -->
+<div class="moon"></div>
+
+<!-- Clouds -->
+<div class="cloud" style="top: 20%; width: 300px; height: 80px; animation-duration: 70s;"></div>
+<div class="cloud" style="top: 40%; width: 450px; height: 100px; animation-duration: 90s;"></div>
+<div class="cloud" style="top: 60%; width: 350px; height: 90px; animation-duration: 85s;"></div>
+
+<!-- Shooting star -->
+<div class="shooting"></div>
+
+<!-- Content -->
+<div class="relative z-10 h-screen flex flex-col justify-center items-center text-center px-6">
+
+  <h1 class="text-4xl md:text-5xl font-bold text-pink-200 drop-shadow-lg">
+    Good Night My Love 💕
+  </h1>
+
+  <p class="text-gray-300 text-lg mt-4 max-w-xl leading-relaxed typewriter">
+    I hope your night is as peaceful as your smile…
+  </p>
+
+  <p class="text-pink-300 mt-4 opacity-90">and as beautiful as your heart. 💗</p>
+
+  <!-- Surprise btn -->
+  <button id="btn"
+    class="mt-8 px-7 py-3 bg-pink-500 rounded-full text-white font-semibold shadow-lg hover:bg-pink-600 transition">
+    Click for a Good Night Kiss 💋
+  </button>
+
+  <!-- Hidden message -->
+  <div id="kissMessage" class="hidden mt-6 text-2xl text-pink-200 font-bold drop-shadow-xl">
+    💋 Good Night Jaan… sweet dreams 💋
+  </div>
+
+</div>
+
+<!-- Kiss Hearts Script -->
+<script>
+  document.getElementById("btn").onclick = () => {
+    document.getElementById("kissMessage").classList.remove("hidden");
+
+    // create falling hearts
+    for (let i = 0; i < 40; i++) {
+      let h = document.createElement("div");
+      h.innerHTML = "💖";
+      h.style.position = "fixed";
+      h.style.left = Math.random() * 100 + "%";
+      h.style.top = "-10px";
+      h.style.fontSize = (20 + Math.random()*20) + "px";
+      h.style.animation = "fall " + (3 + Math.random()*3) + "s linear";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+  }
+</script>
+
+</body>
+</html>
